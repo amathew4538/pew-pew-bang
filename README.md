@@ -6,7 +6,7 @@ A lighthearted Boomer Shooter with multiplayer!
 
 To build this game, you must have an FMod Account
 
-1. `git clone https://github.com/amathew4538/pew-pew-bang`
-2. Open the repo in Godot
-3. Install Epic Online Services Godot, FMod by Utopia, and GodotSteam
+1. `git clone https://github.com/amathew4538/pew-pew-bang.git`
+2. Open the repo in [Godot4-PSVita](https://github.com/amathew4538/godot4-psvita)
+3. Install Epic Online Services Godot and FMod by Utopia addons
 4. Export the game!

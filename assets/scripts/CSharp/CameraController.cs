@@ -23,12 +23,12 @@ public partial class CameraController : Node3D
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
-    {
-        UpdateCameraRotation(CurrentMouseCapture.GetMouseInput());
-    }
+	{
+		UpdateCameraRotation(CurrentMouseCapture.GetMouseInput());
+	}
 
 	private void UpdateCameraRotation(Vector2 input)
-    {
+	{
 		_rotation.X += input.Y;
 		_rotation.Y += input.X;
 
@@ -44,5 +44,5 @@ public partial class CameraController : Node3D
 		CurrentPlayerController.UpdateRotation(_playerRotation);
 
 		_rotation.Z = 0;
-    }
+	}
 }

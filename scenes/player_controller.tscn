@@ -52,6 +52,8 @@ script = ExtResource("3_8xumb")
 script = ExtResource("6_7va2w")
 character = NodePath("..")
 
+[node name="RunState" type="LimboState" parent="LimboHSM" unique_id=859084800]
+
 [node name="IdleState" type="LimboState" parent="LimboHSM" unique_id=836731009]
 script = ExtResource("7_ba4vk")
 
