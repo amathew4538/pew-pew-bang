@@ -16,7 +16,7 @@ General/banks/path="res://fmod/Build/Desktop"
 
 config/name="Pew Pew Bang"
 run/main_scene="uid://d38lv4t6hb6fj"
-config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -52,10 +52,6 @@ HStorage="*res://addons/epic-online-services-godot/heos/hstorage.gd"
 HMultiplayer="*res://addons/epic-online-services-godot/heos/hmultiplayer.gd"
 HEcom="*res://addons/epic-online-services-godot/heos/hecom.gd"
 HUI="*res://addons/epic-online-services-godot/heos/hui.gd"
-
-[dialogue_manager]
-
-runtime/advanced/uses_dotnet=true
 
 [display]
 

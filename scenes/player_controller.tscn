@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://x2u34ltgm4hq"]
 
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="1_6agyq"]
-[ext_resource type="Script" uid="uid://4mife8nmb101" path="res://assets/scripts/CSharp/CameraController.cs" id="1_jh7gh"]
-[ext_resource type="Script" uid="uid://c7r5heyowes1q" path="res://assets/scripts/CSharp/PlayerController.cs" id="1_uxksl"]
+[ext_resource type="Script" uid="uid://rb5m4imx5awa" path="res://assets/scripts/player_controller.gd" id="1_ba4vk"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_8xumb"]
-[ext_resource type="Script" uid="uid://cm1qmbarx2jr4" path="res://assets/scripts/CSharp/MouseCapture.cs" id="3_8xumb"]
+[ext_resource type="Script" uid="uid://7pdn41qlvkxb" path="res://assets/scripts/camera_controller.gd" id="2_ba4vk"]
+[ext_resource type="Script" uid="uid://ycait241u7f7" path="res://assets/scripts/mouse_capture.gd" id="5_ga2kn"]
 [ext_resource type="Script" uid="uid://dsc2of3sfpout" path="res://assets/states/player/player_limbo_hsm.gd" id="6_7va2w"]
 [ext_resource type="Script" uid="uid://bxi77siwvwpgx" path="res://assets/states/player/player_idle_state.gd" id="7_ba4vk"]
 [ext_resource type="Script" uid="uid://ksut0i7ibj21" path="res://assets/states/player/move_state.gd" id="8_ba4vk"]
@@ -18,9 +18,9 @@
 [sub_resource type="Resource" id="Resource_6nbh1"]
 script = ExtResource("2_8xumb")
 
-[node name="PlayerController" type="CharacterBody3D" unique_id=1950974645 node_paths=PackedStringArray("Sprite")]
-script = ExtResource("1_uxksl")
-Sprite = NodePath("AnimatedSprite3D")
+[node name="PlayerController" type="CharacterBody3D" unique_id=1950974645 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_ba4vk")
+sprite = NodePath("AnimatedSprite3D")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1559513354]
 billboard = 2
@@ -32,11 +32,11 @@ mesh = SubResource("CapsuleMesh_m0i53")
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=1688746422]
 shape = SubResource("CapsuleShape3D_48867")
 
-[node name="CameraController" type="Node3D" parent="." unique_id=1950377240 node_paths=PackedStringArray("CurrentPlayerController", "CurrentMouseCapture")]
+[node name="CameraController" type="Node3D" parent="." unique_id=1950377240 node_paths=PackedStringArray("player_controller", "mouse_capture")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-script = ExtResource("1_jh7gh")
-CurrentPlayerController = NodePath("..")
-CurrentMouseCapture = NodePath("../Components/MouseCapture")
+script = ExtResource("2_ba4vk")
+player_controller = NodePath("..")
+mouse_capture = NodePath("../Components/MouseCapture")
 
 [node name="PhantomCamera3D" type="Node3D" parent="CameraController" unique_id=1217455406]
 script = ExtResource("1_6agyq")
@@ -46,7 +46,7 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="Components" type="Node" parent="." unique_id=1341413311]
 
 [node name="MouseCapture" type="Node" parent="Components" unique_id=2112284060]
-script = ExtResource("3_8xumb")
+script = ExtResource("5_ga2kn")
 
 [node name="LimboHSM" type="LimboHSM" parent="." unique_id=533127976 node_paths=PackedStringArray("character")]
 script = ExtResource("6_7va2w")

@@ -1,12 +1,54 @@
 class_name PlayerController
-extends Node
+extends CharacterBody3D
 
+@export_category("References")
+@export var sprite: AnimatedSprite3D;
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@export_category("Movement Settings")
+@export var speed: float = 5;
+@export var jump_velocity: float = 4.5;
+@export var sprint_mult: float = 2;
+@export var crouch_mult: float = 0.5;
 
+func _physics_process(delta: float) -> void:
+	var input_velocity: Vector3 = velocity;
+	
+	if (!is_on_floor()):
+		input_velocity += get_gravity() * delta;
+		
+	if (Input.is_action_just_pressed("jump") && is_on_floor()):
+		input_velocity.y = jump_velocity;
+		
+	var input_direction: Vector2 = Input.get_vector(
+		"left", 
+		"right", 
+		"forward", 
+		"backward"
+	);
+	
+	var direction: Vector3 = (
+		transform.basis * 
+		Vector3(input_direction.x, 0, input_direction.y)
+	).normalized();
+	
+	if (direction != Vector3.ZERO):
+		if (Input.is_action_pressed("crouch")):
+			input_velocity.x = direction.x * speed * crouch_mult;
+			input_velocity.z = direction.z * speed * crouch_mult;
+		
+		elif (Input.is_action_pressed("sprint")):
+			input_velocity.x = direction.x * speed * sprint_mult;
+			input_velocity.z = direction.z * speed * sprint_mult;
+			
+		else:
+			input_velocity.x = direction.x * speed;
+			input_velocity.z = direction.z * speed;
+	else:
+		input_velocity.x = move_toward(input_velocity.x, 0, speed);
+		input_velocity.z = move_toward(input_velocity.z, 0, speed);
+		
+	velocity = input_velocity;
+	move_and_slide();
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func update_rotation(input_rotation: Vector3) -> void:
+	transform.basis = Basis.from_euler(input_rotation);
