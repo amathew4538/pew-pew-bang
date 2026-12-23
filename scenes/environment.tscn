@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dhanmesb4dynb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0vj3r"]
+sky_top_color = Color(0.49411765, 0.70980394, 0.9098039, 1)
+sky_horizon_color = Color(0.54310346, 0.7801724, 1, 1)
+ground_horizon_color = Color(1, 0.76862746, 0.72156864, 1)
+sun_angle_max = 45.0
+
+[sub_resource type="Sky" id="Sky_56pq6"]
+sky_material = SubResource("ProceduralSkyMaterial_0vj3r")
+
+[sub_resource type="Environment" id="Environment_y44tv"]
+background_mode = 2
+sky = SubResource("Sky_56pq6")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.3
+reflected_light_source = 2
+tonemap_agx_white = 16.5
+ssao_intensity = 3.0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.49411765, 0.70980394, 0.9098039, 1)
+fog_sun_scatter = 0.07
+fog_density = 0.1
+fog_depth_begin = 25.0
+fog_depth_end = 180.0
+adjustment_enabled = true
+adjustment_contrast = 1.15
+
+[node name="Environment" type="Node3D" unique_id=631968263]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=104892927]
+transform = Transform3D(0.7071068, -0.35355338, 0.61237246, 0, 0.8660254, 0.50000006, -0.7071068, -0.35355338, 0.61237246, 0, 0, 0)
+light_color = Color(1, 1, 0.9411765, 1)
+light_energy = 1.25
+shadow_enabled = true
+shadow_opacity = 0.7
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 175.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1785292204]
+environment = SubResource("Environment_y44tv")

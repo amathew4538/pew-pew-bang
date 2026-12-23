@@ -43,12 +43,12 @@ func get_normal(x: float, y: float) -> Vector3:
 
 	var normal: Vector3 = Vector3(
 		(
-			get_height(x + epsilon, y) - get_height(x - epsilon, y)
+			(get_height(x + epsilon, y) - get_height(x - epsilon, y))
 			/ (2.0 * epsilon)
 		),
 		1.0,
 		(
-			get_height(x, y + epsilon) - get_height(x, y - epsilon) 
+			(get_height(x, y + epsilon) - get_height(x, y - epsilon))
 			/ (2.0 * epsilon)
 		) 
 	);
@@ -61,7 +61,7 @@ func update_mesh() -> void:
 	plane.subdivide_depth = resolution;
 	plane.subdivide_width = resolution;
 	
-	plane.size = Vector2(size, size)
+	plane.size = Vector2(size, size);
 	
 	var plane_arrays: Array = plane.get_mesh_arrays();
 	
@@ -90,3 +90,9 @@ func update_mesh() -> void:
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, plane_arrays);
 	
 	mesh = array_mesh
+	
+	for child in get_children():
+		if child is StaticBody3D:
+			child.queue_free()
+
+	create_trimesh_collision()
