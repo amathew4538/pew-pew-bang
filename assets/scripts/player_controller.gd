@@ -20,17 +20,17 @@ func _physics_process(delta: float) -> void:
 		input_velocity.y = jump_velocity;
 		
 	var input_direction: Vector2 = Input.get_vector(
-		"left", 
-		"right", 
-		"forward", 
+		"left",
+		"right",
+		"forward",
 		"backward"
 	);
-	
+
 	var direction: Vector3 = (
-		transform.basis * 
+		transform.basis *
 		Vector3(input_direction.x, 0, input_direction.y)
 	).normalized();
-	
+
 	if (direction != Vector3.ZERO):
 		if (Input.is_action_pressed("crouch")):
 			input_velocity.x = direction.x * speed * crouch_mult;

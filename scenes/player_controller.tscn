@@ -7,7 +7,9 @@
 [ext_resource type="Script" uid="uid://ycait241u7f7" path="res://assets/scripts/mouse_capture.gd" id="5_ga2kn"]
 [ext_resource type="Script" uid="uid://dsc2of3sfpout" path="res://assets/states/player/player_limbo_hsm.gd" id="6_7va2w"]
 [ext_resource type="Script" uid="uid://bxi77siwvwpgx" path="res://assets/states/player/player_idle_state.gd" id="7_ba4vk"]
-[ext_resource type="Script" uid="uid://ksut0i7ibj21" path="res://assets/states/player/move_state.gd" id="8_ba4vk"]
+[ext_resource type="Script" uid="uid://cnpd2r0qfh14n" path="res://assets/states/player/player_sprint_state.gd" id="7_ga2kn"]
+[ext_resource type="Script" uid="uid://ksut0i7ibj21" path="res://assets/states/player/player_move_state.gd" id="8_ba4vk"]
+[ext_resource type="Script" uid="uid://dh1u0tunyepyj" path="res://assets/states/player/player_crouch_state.gd" id="10_lwvb4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7va2w"]
 
@@ -48,15 +50,18 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 [node name="MouseCapture" type="Node" parent="Components" unique_id=2112284060]
 script = ExtResource("5_ga2kn")
 
-[node name="LimboHSM" type="LimboHSM" parent="." unique_id=533127976 node_paths=PackedStringArray("character")]
+[node name="LimboHSM" type="LimboHSM" parent="." unique_id=533127976 node_paths=PackedStringArray("player")]
 script = ExtResource("6_7va2w")
-character = NodePath("..")
+player = NodePath("..")
 
-[node name="RunState" type="LimboState" parent="LimboHSM" unique_id=859084800]
-
-[node name="IdleState" type="LimboState" parent="LimboHSM" unique_id=836731009]
+[node name="IdleState" type="LimboState" parent="LimboHSM" unique_id=1259488083]
 script = ExtResource("7_ba4vk")
 
-[node name="MoveState" type="LimboState" parent="LimboHSM" unique_id=467091682]
+[node name="MoveState" type="LimboState" parent="LimboHSM" unique_id=1784748576]
 script = ExtResource("8_ba4vk")
-metadata/_custom_type_script = "uid://dhbs86pvcwhmo"
+
+[node name="SprintState" type="LimboState" parent="LimboHSM" unique_id=70508183]
+script = ExtResource("7_ga2kn")
+
+[node name="CrouchState" type="LimboState" parent="LimboHSM" unique_id=235574021]
+script = ExtResource("10_lwvb4")
