@@ -1,19 +1,32 @@
-extends PlayerState
+extends LimboState
+
+@export var animation_name: StringName;
+
+func _enter() -> void:
+	agent.sprite.play(animation_name)
 
 func _update(_delta: float) -> void:
-	if (agent.velocity == Vector3.ZERO):
-		print("Switching to idle state!");
-		dispatch(&"idle");
-		
-	elif (agent.velocity == Vector3.DOWN):
-		print("Switching to fall state");
-		dispatch(&"fall");
-		
-	else:
-		if (Input.is_action_pressed("crouch")):
-			print("Switching to crouch state");
-			dispatch(&"crouch");
-			
-		elif (!Input.is_action_pressed("sprint")):
+	if (!agent.is_on_floor()):
+		if (agent.velocity.y < 0.0):
+			print("Switching to fall state");
+			dispatch(&"fall");
+			return;
+		else:
+			print("Switching to jump state");
+			dispatch(&"jump");
+			return;
+
+	if (Input.is_action_pressed("crouch")):
+		print("Switching to crouch state");
+		dispatch(&"crouch");
+		return;
+
+	if (agent.velocity != Vector3.ZERO):
+		if (!Input.is_action_pressed("sprint")):
 			print("Switching to move state");
 			dispatch(&"move");
+			return;
+	else:
+		print("Switching to idle state");
+		dispatch(&"idle");
+		return;

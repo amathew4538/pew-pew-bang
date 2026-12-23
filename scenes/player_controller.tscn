@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://cnpd2r0qfh14n" path="res://assets/states/player/player_sprint_state.gd" id="7_ga2kn"]
 [ext_resource type="Script" uid="uid://ksut0i7ibj21" path="res://assets/states/player/player_move_state.gd" id="8_ba4vk"]
 [ext_resource type="Script" uid="uid://dh1u0tunyepyj" path="res://assets/states/player/player_crouch_state.gd" id="10_lwvb4"]
+[ext_resource type="Script" uid="uid://ce136sggv1g4f" path="res://assets/states/player/player_fall_state.gd" id="11_mfmwq"]
+[ext_resource type="Script" uid="uid://cy0cyjflsu6d3" path="res://assets/states/player/player_jump_state.gd" id="12_1kmjt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7va2w"]
 
@@ -65,3 +67,9 @@ script = ExtResource("7_ga2kn")
 
 [node name="CrouchState" type="LimboState" parent="LimboHSM" unique_id=235574021]
 script = ExtResource("10_lwvb4")
+
+[node name="FallState" type="LimboState" parent="LimboHSM" unique_id=576661088]
+script = ExtResource("11_mfmwq")
+
+[node name="JumpState" type="LimboState" parent="LimboHSM" unique_id=1547579788]
+script = ExtResource("12_1kmjt")
