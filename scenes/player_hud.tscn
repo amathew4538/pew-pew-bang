@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://b852u48i5kkqj"]
+
+[ext_resource type="Script" uid="uid://b20chekn153rr" path="res://assets/scripts/ui/player_hud.gd" id="1_iraov"]
+[ext_resource type="Texture2D" uid="uid://d3u6xfs2xr08u" path="res://assets/textures/images/crosshair-002.svg" id="1_mlvnn"]
+[ext_resource type="Script" uid="uid://c8wqxsxrceq2b" path="res://assets/scripts/ui/health_bar.gd" id="3_er5qu"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=872378315]
+script = ExtResource("1_iraov")
+
+[node name="HUDRoot" type="Control" parent="." unique_id=776400369]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crosshair" type="CenterContainer" parent="HUDRoot" unique_id=2062170441]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CrosshairTexture" type="TextureRect" parent="HUDRoot/Crosshair" unique_id=2114660995]
+layout_mode = 2
+texture = ExtResource("1_mlvnn")
+
+[node name="HealthBar" type="ProgressBar" parent="HUDRoot" unique_id=450657937]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -263.0
+offset_right = 45.0
+offset_bottom = -13.0
+grow_vertical = 0
+fill_mode = 3
+show_percentage = false
+script = ExtResource("3_er5qu")
+
+[node name="StaminaBar" type="ProgressBar" parent="HUDRoot" unique_id=853412961]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -263.0
+offset_right = 90.0
+offset_bottom = -13.0
+grow_vertical = 0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="HUDRoot" unique_id=1879429343]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -38.0
+offset_right = -12.0
+offset_bottom = -15.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0 / 0"

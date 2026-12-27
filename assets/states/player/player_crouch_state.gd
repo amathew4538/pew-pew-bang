@@ -1,6 +1,7 @@
 extends LimboState
 
 @export var animation_name: StringName;
+@export var stats: PlayerStats;
 
 func _enter() -> void:
 	agent.sprite.play(animation_name)
@@ -18,7 +19,7 @@ func _update(_delta: float) -> void:
 
 	if (!Input.is_action_pressed("crouch")):
 		if (agent.velocity != Vector3.ZERO):
-			if (Input.is_action_pressed("sprint")):
+			if (Input.is_action_pressed("sprint") && stats.current_stamina > 0):
 				print("Switching to sprint state");
 				dispatch(&"sprint");
 				return;

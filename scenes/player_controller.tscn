@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://x2u34ltgm4hq"]
 
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="1_6agyq"]
-[ext_resource type="Script" uid="uid://rb5m4imx5awa" path="res://assets/scripts/player_controller.gd" id="1_ba4vk"]
+[ext_resource type="Script" uid="uid://rb5m4imx5awa" path="res://assets/scripts/player/player_controller.gd" id="1_ba4vk"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_8xumb"]
-[ext_resource type="Script" uid="uid://7pdn41qlvkxb" path="res://assets/scripts/camera_controller.gd" id="2_ba4vk"]
-[ext_resource type="Script" uid="uid://ycait241u7f7" path="res://assets/scripts/mouse_capture.gd" id="5_ga2kn"]
+[ext_resource type="Script" uid="uid://7pdn41qlvkxb" path="res://assets/scripts/player/camera_controller.gd" id="2_ba4vk"]
+[ext_resource type="Script" uid="uid://ycait241u7f7" path="res://assets/scripts/player/mouse_capture.gd" id="5_ga2kn"]
 [ext_resource type="Script" uid="uid://dsc2of3sfpout" path="res://assets/states/player/player_limbo_hsm.gd" id="6_7va2w"]
+[ext_resource type="Script" uid="uid://bbadutphe4djv" path="res://assets/scripts/player/player_stats.gd" id="6_bqnof"]
 [ext_resource type="Script" uid="uid://bxi77siwvwpgx" path="res://assets/states/player/player_idle_state.gd" id="7_ba4vk"]
 [ext_resource type="Script" uid="uid://cnpd2r0qfh14n" path="res://assets/states/player/player_sprint_state.gd" id="7_ga2kn"]
 [ext_resource type="Script" uid="uid://ksut0i7ibj21" path="res://assets/states/player/player_move_state.gd" id="8_ba4vk"]
@@ -22,9 +23,10 @@
 [sub_resource type="Resource" id="Resource_6nbh1"]
 script = ExtResource("2_8xumb")
 
-[node name="PlayerController" type="CharacterBody3D" unique_id=1950974645 node_paths=PackedStringArray("sprite")]
+[node name="PlayerController" type="CharacterBody3D" unique_id=1950974645 node_paths=PackedStringArray("sprite", "stats")]
 script = ExtResource("1_ba4vk")
 sprite = NodePath("AnimatedSprite3D")
+stats = NodePath("Components/PlayerStats")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1559513354]
 billboard = 2
@@ -51,6 +53,9 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="MouseCapture" type="Node" parent="Components" unique_id=2112284060]
 script = ExtResource("5_ga2kn")
+
+[node name="PlayerStats" type="Node" parent="Components" unique_id=730946064]
+script = ExtResource("6_bqnof")
 
 [node name="LimboHSM" type="LimboHSM" parent="." unique_id=533127976 node_paths=PackedStringArray("player")]
 script = ExtResource("6_7va2w")

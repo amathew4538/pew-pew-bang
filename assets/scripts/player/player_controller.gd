@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @export_category("References")
 @export var sprite: AnimatedSprite3D;
+@export var stats: PlayerStats;
 
 @export_category("Movement Settings")
 @export var speed: float = 5;
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 			input_velocity.x = direction.x * speed * crouch_mult;
 			input_velocity.z = direction.z * speed * crouch_mult;
 		
-		elif (Input.is_action_pressed("sprint")):
+		elif (Input.is_action_pressed("sprint") && stats.current_stamina > 0):
 			input_velocity.x = direction.x * speed * sprint_mult;
 			input_velocity.z = direction.z * speed * sprint_mult;
 			

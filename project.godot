@@ -52,6 +52,7 @@ HStorage="*res://addons/epic-online-services-godot/heos/hstorage.gd"
 HMultiplayer="*res://addons/epic-online-services-godot/heos/hmultiplayer.gd"
 HEcom="*res://addons/epic-online-services-godot/heos/hecom.gd"
 HUI="*res://addons/epic-online-services-godot/heos/hui.gd"
+Events="*uid://c5ulr3hfkcxpe"
 
 [display]
 
