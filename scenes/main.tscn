@@ -4,9 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dhanmesb4dynb" path="res://scenes/environment.tscn" id="1_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://x2u34ltgm4hq" path="res://scenes/player_controller.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://d2hhhwc2owqlu" path="res://scenes/terrain.tscn" id="3_sugp2"]
-[ext_resource type="PackedScene" uid="uid://b852u48i5kkqj" path="res://scenes/player_hud.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://b852u48i5kkqj" path="res://scenes/player_hud.tscn" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bn0deyfy54l12" path="res://scenes/dummy.tscn" id="5_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://5043mikbmidy" path="res://scenes/crosshair.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node3D" unique_id=49353717]
 
@@ -31,15 +30,11 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="FmodListener3D" type="FmodListener3D" parent="Camera3D" unique_id=1667166586]
 
-[node name="PlayerController" parent="." unique_id=1950974645 node_paths=PackedStringArray("camera", "crosshair") instance=ExtResource("2_sugp2")]
+[node name="PlayerController" parent="." unique_id=1950974645 node_paths=PackedStringArray("camera") instance=ExtResource("2_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.317337, 0)
-
-[node name="PlayerHUD" parent="." unique_id=872378315 instance=ExtResource("5_tbgi4")]
 camera = NodePath("../Camera3D")
-crosshair = NodePath("../Crosshair")
+
+[node name="PlayerHUD" parent="." unique_id=872378315 instance=ExtResource("5_o6xl0")]
 
 [node name="dummy" parent="." unique_id=1837689867 instance=ExtResource("5_tbgi4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.690067, 13.818791)
-
-[node name="Crosshair" parent="." unique_id=285242449 instance=ExtResource("6_tefeu")]
-metadata/_edit_use_anchors_ = true

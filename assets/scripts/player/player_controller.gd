@@ -5,7 +5,6 @@ extends CharacterBody3D
 @export var sprite: AnimatedSprite3D;
 @export var stats: PlayerStats;
 @export var camera: Camera3D
-@export var crosshair: CanvasLayer
 @onready var hitscanner: RayCast3D = $hitScanner
 @onready var fire_timer: Timer = $fireTimer
 
