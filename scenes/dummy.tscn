@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bn0deyfy54l12"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1kmjt"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bqnof"]
+
+[node name="dummy" type="CharacterBody3D" unique_id=1837689867]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1846617009]
+mesh = SubResource("CapsuleMesh_1kmjt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=119686662]
+shape = SubResource("CapsuleShape3D_bqnof")

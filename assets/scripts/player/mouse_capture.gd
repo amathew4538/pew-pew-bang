@@ -6,6 +6,7 @@ extends Node
 @export_category("Mouse Settings")
 @export var current_mouse_mode: Input.MouseMode = Input.MouseMode.MOUSE_MODE_CAPTURED;
 @export var mouse_sensitivity: float = 0.005;
+var zoom_sensitivity := mouse_sensitivity*0.65
 
 var mouse_input: Vector2;
 
@@ -29,9 +30,12 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var mouse_motion := event as InputEventMouseMotion
 	if (mouse_motion && (Input.mouse_mode == Input.MouseMode.MOUSE_MODE_CAPTURED)):
-		
-		mouse_input.x += -mouse_motion.screen_relative.x * mouse_sensitivity;
-		mouse_input.y += -mouse_motion.screen_relative.y * mouse_sensitivity;
+		if Input.is_action_pressed("zoom"):
+			mouse_input.x += -mouse_motion.screen_relative.x * zoom_sensitivity;
+			mouse_input.y += -mouse_motion.screen_relative.y * zoom_sensitivity;
+		else:
+			mouse_input.x += -mouse_motion.screen_relative.x * mouse_sensitivity;
+			mouse_input.y += -mouse_motion.screen_relative.y * mouse_sensitivity;
 
 	if (debug):
 		print(mouse_input);
