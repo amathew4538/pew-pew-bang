@@ -16,7 +16,7 @@ var input_rotation: Vector3;
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	update_camera_rotation(mouse_capture.get_mouse_input());
+	update_camera_rotation(mouse_capture.get_mouse_input() * (0.65 if Input.is_action_pressed("zoom") else 1.0));
 	
 func update_camera_rotation(input: Vector2) -> void:
 	input_rotation.x += input.y;
