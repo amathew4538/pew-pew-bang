@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b20chekn153rr" path="res://assets/scripts/ui/player_hud.gd" id="1_iraov"]
 [ext_resource type="Texture2D" uid="uid://d3u6xfs2xr08u" path="res://assets/textures/images/crosshair-002.svg" id="1_mlvnn"]
 [ext_resource type="Script" uid="uid://c8wqxsxrceq2b" path="res://assets/scripts/ui/health_bar.gd" id="3_er5qu"]
+[ext_resource type="Texture2D" uid="uid://d078xt6epu7w" path="res://assets/textures/images/reload.png" id="3_or0tx"]
 
 [node name="PlayerHUD" type="CanvasLayer" unique_id=872378315]
 script = ExtResource("1_iraov")
@@ -48,6 +49,18 @@ width = 2.0
 points = PackedVector2Array(591, 324, 584, 324)
 width = 2.0
 
+[node name="reloadLabel" type="Label" parent="HUDRoot/Crosshair" unique_id=1703458676]
+visible = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 20)
+text = "Reloading!"
+
+[node name="reloadBar" type="TextureProgressBar" parent="HUDRoot/Crosshair" unique_id=1279460542]
+layout_mode = 2
+fill_mode = 5
+texture_progress = ExtResource("3_or0tx")
+
 [node name="HealthBar" type="ProgressBar" parent="HUDRoot" unique_id=450657937]
 layout_mode = 1
 anchors_preset = 2
@@ -89,3 +102,7 @@ offset_bottom = -15.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "0 / 0"
+
+[node name="reloadTimer" type="Timer" parent="." unique_id=1183458078]
+wait_time = 2.0
+one_shot = true

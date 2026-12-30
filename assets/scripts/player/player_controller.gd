@@ -23,6 +23,7 @@ enum weaponType {RANGED_HITSCAN, RANGED_PROJECTILE, MELEE}
 @export var fire_rate: float = 3.5
 
 func use_weapon() -> void: # TODO: Implement projectile-launch and melee case
+	if hud.reload_timer.time_left > 0: return
 	match equipped_weapon_type:
 		weaponType.RANGED_HITSCAN:
 			
@@ -99,7 +100,7 @@ func _physics_process(delta: float) -> void:
 	hitscanner.rotation = camera.rotation
 	hitscanner.global_transform = camera.global_transform
 	
-	if hitscanner.is_colliding() and hitscanner.get_collider() is CharacterBody3D: hud.crosshair.self_modulate = Color(1.0, 0.0, 0.0, 1.0)
+	if hitscanner.is_colliding() and hitscanner.get_collider() is CharacterBody3D and hud.reload_timer.is_stopped(): hud.crosshair.self_modulate = Color(1.0, 0.0, 0.0, 1.0)
 	else: hud.crosshair.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 	
 	if Input.is_action_pressed("interact") and fire_timer.time_left == 0: use_weapon()
