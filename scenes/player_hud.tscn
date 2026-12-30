@@ -25,8 +25,28 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CrosshairTexture" type="TextureRect" parent="HUDRoot/Crosshair" unique_id=2114660995]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("1_mlvnn")
+
+[node name="hitMarks" type="Node2D" parent="HUDRoot/Crosshair" unique_id=2053048411]
+modulate = Color(1, 0, 0, 0)
+
+[node name="Line2D" type="Line2D" parent="HUDRoot/Crosshair/hitMarks" unique_id=1012921674]
+points = PackedVector2Array(576, 309, 576, 316)
+width = 2.0
+
+[node name="Line2D2" type="Line2D" parent="HUDRoot/Crosshair/hitMarks" unique_id=1345576046]
+points = PackedVector2Array(576, 339, 576, 332)
+width = 2.0
+
+[node name="Line2D3" type="Line2D" parent="HUDRoot/Crosshair/hitMarks" unique_id=633214586]
+points = PackedVector2Array(561, 324, 568, 324)
+width = 2.0
+
+[node name="Line2D4" type="Line2D" parent="HUDRoot/Crosshair/hitMarks" unique_id=1514931468]
+points = PackedVector2Array(591, 324, 584, 324)
+width = 2.0
 
 [node name="HealthBar" type="ProgressBar" parent="HUDRoot" unique_id=450657937]
 layout_mode = 1

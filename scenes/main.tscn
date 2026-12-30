@@ -30,9 +30,10 @@ metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
 [node name="FmodListener3D" type="FmodListener3D" parent="Camera3D" unique_id=1667166586]
 
-[node name="PlayerController" parent="." unique_id=1950974645 node_paths=PackedStringArray("camera") instance=ExtResource("2_sugp2")]
+[node name="PlayerController" parent="." unique_id=1950974645 node_paths=PackedStringArray("camera", "hud") instance=ExtResource("2_sugp2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.317337, 0)
 camera = NodePath("../Camera3D")
+hud = NodePath("../PlayerHUD")
 
 [node name="PlayerHUD" parent="." unique_id=872378315 instance=ExtResource("5_o6xl0")]
 

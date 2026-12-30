@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var sprite: AnimatedSprite3D;
 @export var stats: PlayerStats;
 @export var camera: Camera3D
+@export var hud: CanvasLayer
 @onready var hitscanner: RayCast3D = $hitScanner
 @onready var fire_timer: Timer = $fireTimer
 
@@ -24,18 +25,24 @@ enum weaponType {RANGED_HITSCAN, RANGED_PROJECTILE, MELEE}
 func use_weapon() -> void: # TODO: Implement projectile-launch and melee case
 	match equipped_weapon_type:
 		weaponType.RANGED_HITSCAN:
-			hitscanner.rotation = camera.rotation
-			hitscanner.global_transform = camera.global_transform
-			hitscanner.force_raycast_update()
 			
-			if hitscanner.is_colliding():
+			hitscanner.force_raycast_update()
+			if hitscanner.is_colliding() and hitscanner.get_collider() is CharacterBody3D:
+				hud.hit_marks.modulate.a = 1
 				print("use_weapon(): shot " + hitscanner.get_collider().name + " from " + str(position.distance_to(hitscanner.get_collision_point())) + " meters away")
+			elif hitscanner.is_colliding() and hitscanner.get_collider() is StaticBody3D:
+				print("use_weapon(): shot the ground (" + hitscanner.get_collider().name + ") from " + str(position.distance_to(hitscanner.get_collision_point())) + " meters away")
 			else: print("use_weapon(): nothing shot within " + str(attack_range) + " meters")
 			
 		weaponType.RANGED_PROJECTILE: pass
 		
-		weaponType.MELEE: pass
-		
+		weaponType.MELEE:
+			
+			hitscanner.force_raycast_update()
+			if hitscanner.is_colliding():
+				print("use_weapon(): hit " + hitscanner.get_collider().name + " from " + str(position.distance_to(hitscanner.get_collision_point())) + " meters away")
+			else: print("use_weapon(): nothing hit within " + str(attack_range) + " meters")
+			
 	fire_timer.start(1/fire_rate)
 	
 
@@ -88,6 +95,12 @@ func _physics_process(delta: float) -> void:
 		
 	velocity = input_velocity;
 	move_and_slide();
+	
+	hitscanner.rotation = camera.rotation
+	hitscanner.global_transform = camera.global_transform
+	
+	if hitscanner.is_colliding() and hitscanner.get_collider() is CharacterBody3D: hud.crosshair.self_modulate = Color(1.0, 0.0, 0.0, 1.0)
+	else: hud.crosshair.self_modulate = Color(1.0, 1.0, 1.0, 1.0)
 	
 	if Input.is_action_pressed("interact") and fire_timer.time_left == 0: use_weapon()
 	camera.fov = move_toward(camera.fov, 45 if Input.is_action_pressed("zoom") else 75, 5)
