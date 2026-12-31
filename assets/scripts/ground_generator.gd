@@ -34,7 +34,10 @@ extends MeshInstance3D
 			
 			material_override.set_shader_parameter("normal_map", noise_texture);
 			noise.changed.connect(update_mesh);
-			
+
+func _enter_tree() -> void:
+	noise.seed = randi();
+
 func get_height(x: float, y: float) -> float:
 	return noise.get_noise_2d(x, y) * height;
 	
@@ -89,10 +92,10 @@ func update_mesh() -> void:
 	
 	array_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, plane_arrays);
 	
-	mesh = array_mesh
+	mesh = array_mesh;
 	
 	for child in get_children():
 		if child is StaticBody3D:
-			child.queue_free()
+			child.queue_free();
 
-	create_trimesh_collision()
+	create_trimesh_collision();
