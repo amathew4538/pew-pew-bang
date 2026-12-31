@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://b20chekn153rr" path="res://assets/scripts/ui/player_hud.gd" id="1_iraov"]
 [ext_resource type="Texture2D" uid="uid://d3u6xfs2xr08u" path="res://assets/textures/images/crosshair-002.svg" id="1_mlvnn"]
-[ext_resource type="Script" uid="uid://c8wqxsxrceq2b" path="res://assets/scripts/ui/health_bar.gd" id="3_er5qu"]
 
-[node name="PlayerHUD" type="CanvasLayer" unique_id=872378315]
+[node name="PlayerHUD" type="CanvasLayer" unique_id=872378315 node_paths=PackedStringArray("health_bar", "stamina_bar", "ammo_label", "reload_label", "crosshair", "hit_marks")]
 script = ExtResource("1_iraov")
+health_bar = NodePath("HUDRoot/HealthBar")
+stamina_bar = NodePath("HUDRoot/StaminaBar")
+ammo_label = NodePath("HUDRoot/AmmoLabel")
+reload_label = NodePath("HUDRoot/ReloadLabel")
+crosshair = NodePath("HUDRoot/Crosshair/CrosshairTexture")
+hit_marks = NodePath("HUDRoot/Crosshair/HitMarks")
 
 [node name="HUDRoot" type="Control" parent="." unique_id=776400369]
 layout_mode = 3
@@ -25,8 +30,28 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="CrosshairTexture" type="TextureRect" parent="HUDRoot/Crosshair" unique_id=2114660995]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("1_mlvnn")
+
+[node name="HitMarks" type="Node2D" parent="HUDRoot/Crosshair" unique_id=2053048411]
+modulate = Color(1, 1, 1, 0)
+
+[node name="Top" type="Line2D" parent="HUDRoot/Crosshair/HitMarks" unique_id=1012921674]
+points = PackedVector2Array(576, 309, 576, 316)
+width = 2.0
+
+[node name="Bottom" type="Line2D" parent="HUDRoot/Crosshair/HitMarks" unique_id=1345576046]
+points = PackedVector2Array(576, 339, 576, 332)
+width = 2.0
+
+[node name="Left" type="Line2D" parent="HUDRoot/Crosshair/HitMarks" unique_id=633214586]
+points = PackedVector2Array(561, 324, 568, 324)
+width = 2.0
+
+[node name="Right" type="Line2D" parent="HUDRoot/Crosshair/HitMarks" unique_id=1514931468]
+points = PackedVector2Array(591, 324, 584, 324)
+width = 2.0
 
 [node name="HealthBar" type="ProgressBar" parent="HUDRoot" unique_id=450657937]
 layout_mode = 1
@@ -40,7 +65,6 @@ offset_bottom = -13.0
 grow_vertical = 0
 fill_mode = 3
 show_percentage = false
-script = ExtResource("3_er5qu")
 
 [node name="StaminaBar" type="ProgressBar" parent="HUDRoot" unique_id=853412961]
 layout_mode = 1
@@ -55,7 +79,7 @@ grow_vertical = 0
 fill_mode = 3
 show_percentage = false
 
-[node name="Label" type="Label" parent="HUDRoot" unique_id=1879429343]
+[node name="AmmoLabel" type="Label" parent="HUDRoot" unique_id=1879429343]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -69,3 +93,19 @@ offset_bottom = -15.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "0 / 0"
+
+[node name="ReloadLabel" type="Label" parent="HUDRoot" unique_id=1816786883]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = 16.0
+offset_right = 76.0
+offset_bottom = 39.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="2_8xumb"]
 [ext_resource type="Script" uid="uid://7pdn41qlvkxb" path="res://assets/scripts/player/camera_controller.gd" id="2_ba4vk"]
 [ext_resource type="Script" uid="uid://ycait241u7f7" path="res://assets/scripts/player/mouse_capture.gd" id="5_ga2kn"]
+[ext_resource type="PackedScene" uid="uid://pw62qirxda54" path="res://scenes/weapon_handler.tscn" id="5_iu0n4"]
 [ext_resource type="Script" uid="uid://dsc2of3sfpout" path="res://assets/states/player/player_limbo_hsm.gd" id="6_7va2w"]
 [ext_resource type="Script" uid="uid://bbadutphe4djv" path="res://assets/scripts/player/player_stats.gd" id="6_bqnof"]
 [ext_resource type="Script" uid="uid://bxi77siwvwpgx" path="res://assets/states/player/player_idle_state.gd" id="7_ba4vk"]
@@ -24,6 +25,8 @@
 script = ExtResource("2_8xumb")
 
 [node name="PlayerController" type="CharacterBody3D" unique_id=1950974645 node_paths=PackedStringArray("sprite", "stats")]
+collision_layer = 2
+collision_mask = 15
 script = ExtResource("1_ba4vk")
 sprite = NodePath("AnimatedSprite3D")
 stats = NodePath("Components/PlayerStats")
@@ -48,6 +51,9 @@ mouse_capture = NodePath("../Components/MouseCapture")
 script = ExtResource("1_6agyq")
 tween_resource = SubResource("Resource_6nbh1")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="WeaponHandler" parent="." unique_id=1651566343 node_paths=PackedStringArray("stats") instance=ExtResource("5_iu0n4")]
+stats = NodePath("../Components/PlayerStats")
 
 [node name="Components" type="Node" parent="." unique_id=1341413311]
 
@@ -78,9 +84,3 @@ script = ExtResource("11_mfmwq")
 
 [node name="JumpState" type="LimboState" parent="LimboHSM" unique_id=1547579788]
 script = ExtResource("12_1kmjt")
-
-[node name="hitScanner" type="RayCast3D" parent="." unique_id=218725960]
-target_position = Vector3(0, 0, -20)
-
-[node name="fireTimer" type="Timer" parent="." unique_id=2118456688]
-one_shot = true

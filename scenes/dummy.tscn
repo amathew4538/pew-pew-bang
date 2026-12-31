@@ -4,7 +4,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bqnof"]
 
-[node name="dummy" type="CharacterBody3D" unique_id=1837689867]
+[node name="dummy" type="CharacterBody3D" unique_id=1837689867 groups=["enemy"]]
+collision_layer = 4
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1846617009]
 mesh = SubResource("CapsuleMesh_1kmjt")

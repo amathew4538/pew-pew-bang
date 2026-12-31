@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://pw62qirxda54"]
+
+[ext_resource type="Script" uid="uid://vasq1xeyx18x" path="res://assets/scripts/weapon_handler.gd" id="1_hlymf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmdmg"]
+
+[node name="WeaponHandler" type="Node3D" unique_id=1651566343 node_paths=PackedStringArray("hit_scanner", "fire_timer", "reload_timer")]
+script = ExtResource("1_hlymf")
+hit_scanner = NodePath("Components/HitScanner")
+fire_timer = NodePath("Components/FireTimer")
+reload_timer = NodePath("Components/ReloadTimer")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1846217460]
+sprite_frames = SubResource("SpriteFrames_dmdmg")
+
+[node name="Components" type="Node" parent="." unique_id=1244744132]
+
+[node name="ReloadTimer" type="Timer" parent="Components" unique_id=1888576709]
+one_shot = true
+
+[node name="HitScanner" type="RayCast3D" parent="Components" unique_id=1562983526]
+target_position = Vector3(0, 0, -20)
+collision_mask = 13
+
+[node name="FireTimer" type="Timer" parent="Components" unique_id=661966126]
+one_shot = true
