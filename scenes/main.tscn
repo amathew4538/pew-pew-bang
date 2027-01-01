@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://b852u48i5kkqj" path="res://scenes/player_hud.tscn" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bn0deyfy54l12" path="res://scenes/dummy.tscn" id="5_tbgi4"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_tefeu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6xl0"]
+
 [node name="Main" type="Node3D" unique_id=49353717]
 
 [node name="Environment" parent="." unique_id=631968263 instance=ExtResource("1_jyhfs")]
@@ -16,6 +20,7 @@
 [node name="Camera3D" type="Camera3D" parent="." unique_id=795744819]
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.817337, 0)
+top_level = true
 fov = 95.0
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1845708772]
@@ -35,4 +40,28 @@ hud = NodePath("../PlayerHUD")
 [node name="PlayerHUD" parent="." unique_id=872378315 instance=ExtResource("5_o6xl0")]
 
 [node name="dummy" parent="." unique_id=1837689867 instance=ExtResource("5_tbgi4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.920681, 13.818791)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.859522, 8.364318)
+
+[node name="dummy2" parent="." unique_id=549849940 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.859522, 11.93067)
+
+[node name="dummy3" parent="." unique_id=1082275082 instance=ExtResource("5_tbgi4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 23.859522, 16.083887)
+
+[node name="temp_floor" type="StaticBody3D" parent="." unique_id=1160310112]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 10.553324, 8.69208)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp_floor" unique_id=1794306652]
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp_floor" unique_id=1302707747]
+shape = SubResource("BoxShape3D_o6xl0")
+
+[node name="temp_wall" type="StaticBody3D" parent="." unique_id=443255725 groups=["wallbangable"]]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 23.231956, 3.4785433)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="temp_wall" unique_id=1888541142]
+mesh = SubResource("BoxMesh_tefeu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="temp_wall" unique_id=1398925924]
+shape = SubResource("BoxShape3D_o6xl0")

@@ -54,6 +54,8 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [node name="WeaponHandler" parent="." unique_id=1651566343 node_paths=PackedStringArray("stats") instance=ExtResource("5_iu0n4")]
 stats = NodePath("../Components/PlayerStats")
+pierce_count = 4
+can_wallbang = true
 
 [node name="Components" type="Node" parent="." unique_id=1341413311]
 

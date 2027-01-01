@@ -70,7 +70,8 @@ folder_colors={
 
 [global_group]
 
-enemy="This an enemy group."
+enemy="If this is an enemy"
+wallbangable="If this wall can be wall-banged through"
 
 [gui]
 
